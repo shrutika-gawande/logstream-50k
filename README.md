@@ -2,7 +2,7 @@
 
 A zero-jank log terminal in vanilla HTML/CSS/JS: 50,000 initial logs plus 25 live logs per second, never more than 60 `.log-row` nodes.
 
-**Live site:** 
+**Live site:** https://shrutika-gawande.github.io/logstream-50k/
 
 **Screenshots / recording:** 
 
