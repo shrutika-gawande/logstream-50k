@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LogStream 50K: virtualized log terminal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="bar">
+        <h1>LogStream</h1>
+        <button type="button" id="pause" aria-pressed="false">
+          Pause stream
+        </button>
+        <div
+          id="levels"
+          class="levels"
+          role="group"
+          aria-label="Filter by level"
+        >
+          <button
+            type="button"
+            data-level="INFO"
+            class="lv-INFO"
+            aria-pressed="true"
+          >
+            INFO
+          </button>
+          <button
+            type="button"
+            data-level="WARN"
+            class="lv-WARN"
+            aria-pressed="true"
+          >
+            WARN
+          </button>
+          <button
+            type="button"
+            data-level="ERROR"
+            class="lv-ERROR"
+            aria-pressed="true"
+          >
+            ERROR
+          </button>
+          <button
+            type="button"
+            data-level="DEBUG"
+            class="lv-DEBUG"
+            aria-pressed="true"
+          >
+            DEBUG
+          </button>
+        </div>
+      </header>
+
+      <form id="searchForm" class="bar" role="search" autocomplete="off">
+        <label for="q" class="sr">Search logs</label>
+        <input
+          id="q"
+          type="search"
+          placeholder="Search logs (Enter = next, Shift+Enter = previous)"
+          spellcheck="false"
+        />
+        <label class="check"><input type="checkbox" id="rx" /> Regex</label>
+        <button type="button" id="prev" aria-label="Previous match">
+          Prev
+        </button>
+        <button type="button" id="next" aria-label="Next match">Next</button>
+        <output id="matchCount" aria-live="polite">0 / 0</output>
+        <output id="err" class="err" role="alert"></output>
+      </form>
+
+      <section class="stats" aria-label="Statistics">
+        <span>Total logs <b id="sTotal">0</b></span>
+        <span>Filtered <b id="sFiltered">0</b></span>
+        <span>DOM nodes <b id="sNodes">0</b></span>
+        <span id="sState">loading…</span>
+      </section>
+
+      <div class="terminal">
+        <div
+          id="viewport"
+          class="viewport"
+          tabindex="0"
+          role="log"
+          aria-label="Log output"
+          aria-live="off"
+        >
+          <div id="spacer" class="spacer">
+            <div id="slice" class="slice"></div>
+          </div>
+        </div>
+        <button type="button" id="jump" class="jump" hidden>
+          Jump to Latest
+        </button>
+      </div>
+    </main>
+    <script src="generator.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
