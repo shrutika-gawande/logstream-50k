@@ -2,8 +2,11 @@
 
 A zero-jank log terminal in vanilla HTML/CSS/JS: 50,000 initial logs plus 25 live logs per second, never more than 60 `.log-row` nodes.
 
-**Live site:** _add your URL_
-**Screenshots / recording:** _add them here_
+**Live site:** 
+
+**Screenshots / recording:** 
+
+<img width="910" height="886" alt="image" src="https://github.com/user-attachments/assets/d699a72a-7759-429f-adba-ae64ef982ce7" />
 
 > `generator.js` here is a stand-in for the official starter. It exposes `LogGenerator.generate(n)` and `LogGenerator.next()`. If your starter has another shape, change only the `adapt()` function at the top of `script.js`.
 
